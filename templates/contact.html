@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,6 +8,14 @@
 </head>
 <body>
     {% include 'menu.html' %}
-      <h1>Welcome to about page</h1>
+      <h1>Contact Page</h1>
+      <div>
+      <form method="post" action="/contactprocess">
+        {% csrf_token %}
+        No1:<input type="number" min="1" max="100" name="txt1" required autocomplete="off"/><br><br>
+        No2:<input type="number" min="1" max="100" name="txt2" required autocomplete="off"/><br><br>
+        <input type="submit"/>
+      </form>
+      </div>
 </body>
 </html>

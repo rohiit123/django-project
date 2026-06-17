@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .main{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }  
+          
+        .cards{
+            background-color: rgb(222, 251, 252);
+            border:1px solid black;
+            margin: 10px;
+            padding: 20px;
+            width: 190px;
+            height: 225px;
+            border-radius: 20px;
+            text-align: center;
+        }
+        .cards:hover{
+            box-shadow: 10px 10px 10px gray;
+        }
+        img{
+            height: 100px;
+            border-radius: 10px;
+        }
+        .btn{
+            background-color: white;
+            border-radius: 10px;
+            color:black;
+            border: 2px solid black;
+            margin-bottom: 10px;
+            width: 130px;
+            height: 40px;
+            border:1px powderblue;
+        }
+        .btn:hover{
+            background-color:powderblue;
+            color:black;
+            border:1px powderblue;
+        }
+        h1{
+           text-align:center;
+        }
+        img:hover{
+            transition: transform 0.4s ease;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <h1>Collection</h1>
+
+    <!-----------Content Start-->
+    <div class="main">
+        <!--------Cards Start---->
+        <div class="cards">
+        <img src="{% static '1.jpg'%}"/>
+        <h3>Naruto</h3>
+        <p>₹500</p>
+        <input type="button" class="btn" value="Buy Now"/>
+        </div>
+    
+     
+        <!--------Cards Start---->
+        <div class="cards">
+        <img src="{% static '2.jpg'%}"/>
+        <h3>Minato</h3>
+        <p>₹300</p>
+        <input type="button" class="btn" value="Buy Now"/>
+        </div>
+    
+     
+        <!--------Cards Start---->
+        <div class="cards">
+        <img src="{% static '3.jpg'%}"/>
+        <h3>Black clover</h3>
+        <p>₹700</p>
+        <input type="button" class="btn" value="Buy Now"/>
+        </div>
+        <!--------Cards Start---->
+        <div class="cards">
+        <img src="{% static '4.jpg'%}"/>
+        <h3>Black clover</h3>
+        <p>₹600</p>
+        <input type="button" class="btn" value="Buy Now"/>
+        </div>
+    
+     
+        <!--------Cards Start---->
+        <div class="cards">
+        <img src="{% static '5.jpeg'%}"/>
+        <h3>Black clover</h3>
+        <p>₹200</p>
+        <input type="button" class="btn" value="Buy Now"/>
+        </div>
+    
+     
+        <!--------Cards Start---->
+        <div class="cards">
+        <img src="{% static '6.jpg'%}"/>
+        <h3>Car</h3>
+        <p>₹100</p>
+        <input type="button" class="btn" value="Buy Now"/>
+        </div>
+    
+     
+        <!--------Cards Start---->
+        <div class="cards">
+        <img src="{% static '7.jpeg'%}"/>
+        <h3>zenitsu</h3>
+        <p>₹700</p>
+        <input type="button" class="btn" value="Buy Now"/>
+        </div>
+    
+     
+        <!--------Cards Start---->
+        <div class="cards">
+        <img src="{% static '8.jpg'%}"/>
+        <h3>weathering with you</h3>
+        <p>₹1000</p>
+        <input type="button" class="btn" value="Buy Now"/>
+        </div>
+    
+     
+        <!--------Cards Start---->
+        <div class="cards">
+        <img src="{% static 'man.jpg'%}"/>
+        <h3>Your Name</h3>
+        <p>₹2000</p>
+        <input type="button" class="btn" value="Buy Now"/>
+        </div>
+    </div>
+    <!-----------content End---->
+</body>
+</html>

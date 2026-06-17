@@ -10,3 +10,13 @@ def aboutpage(request):
 
 def contactpage(request):
     return render(request,"contact.html")
+
+def collection(request):
+    return render(request,"collection.html")
+
+def contactprocess(request):
+    a = int(request.POST["txt1"])
+    b = int(request.POST["txt2"])
+    c = a + b
+    msg = "A value is"," ",a, "B value is "," ",b, "Sum =",c
+    return HttpResponse(msg)
