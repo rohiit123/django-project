@@ -1,5 +1,6 @@
-from django.shortcuts import render
+from django.shortcuts import render,redirect
 from django.http import HttpResponse
+
 # Create your views here.
 
 def homepage(request):
@@ -10,13 +11,66 @@ def aboutpage(request):
 
 def contactpage(request):
     return render(request,"contact.html")
+#  Session data creation 
+
+def SaveSessionData(request):
+    request.session['username']='Rohit' 
+    return HttpResponse('Session created')
+
+# Session fetching
+
+def getsession(request):
+    if request.session.has_key('username'):
+        msg=request.session['username']
+        return HttpResponse(msg)
+    else:
+        return HttpResponse('Session variable not found')
+    
+# Session Deletion
+def removeSession(request):
+    del request.session['username']  
+    return HttpResponse('Session removed')  
 
 def collection(request):
     return render(request,"collection.html")
 
+def loginpage(request):
+    return render(request,'login.html')
+
+def loginprocess(request):
+    txt1=request.POST['email']
+    request.session['myemail']=txt1
+    return redirect(dashboard)
+
+def dashboard(request):
+    if request.session.has_key('myemail'):
+       return render(request,'dashboard.html')
+    else:
+        return redirect(loginpage)
+    
+def logout(request):
+    del request.session['myemail']
+    return redirect(loginpage)    
+
 def contactprocess(request):
     a = int(request.POST["txt1"])
     b = int(request.POST["txt2"])
-    c = a + b
-    msg = "A value is"," ",a, "B value is "," ",b, "Sum =",c
-    return HttpResponse(msg)
+    c = int(request.POST["txt3"])
+    d = int(request.POST["txt4"])
+    e = int(request.POST["txt5"])
+
+    f= a + b +c +d + e
+    per=(f/500)*100
+    msg = "A value is"," ",a, "B value is "," ",b,"C value is"," ", c,"D value is"," ", d," Evalue is"," ", e,"Percent is ",per,"F value is ",f
+    g=""
+    if per>90 :
+        g="Your grade is A"
+    elif(per>70 and per<90):
+        g="Your grade is B"
+    elif(per>50 and per>70):
+        g="your grade is c"
+    elif(per>30 and per>50):
+        g="Your grade  ade is D"
+    else:
+        g="You are fail"                
+    return render(request,'ans.html',{'mya':a,'myb':b,'myc':c,'myd':d,'mye':e,'myf':f,'myg':g,'myper':per})

@@ -12,8 +12,11 @@
       <div>
       <form method="post" action="/contactprocess">
         {% csrf_token %}
-        No1:<input type="number" min="1" max="100" name="txt1" required autocomplete="off"/><br><br>
-        No2:<input type="number" min="1" max="100" name="txt2" required autocomplete="off"/><br><br>
+        Subject1:<input type="number" min="0" max="100" name="txt1" required autocomplete="off"/><br><br>
+        Subject2:<input type="number" min="0" max="100" name="txt2" required autocomplete="off"/><br><br>
+        Subject3:<input type="number" min="0" max="100" name="txt3" required autocomplete="off"/><br><br>
+        Subject4:<input type="number" min="0" max="100" name="txt4" required autocomplete="off"/><br><br>
+        Subject5:<input type="number" min="0" max="100" name="txt5" required autocomplete="off"/><br><br>
         <input type="submit"/>
       </form>
       </div>
