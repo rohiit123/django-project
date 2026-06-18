@@ -1,6 +1,7 @@
 from django.shortcuts import render,redirect
 from django.http import HttpResponse
-
+from django.core.mail import send_mail
+from django.conf import settings
 # Create your views here.
 
 def homepage(request):
@@ -40,6 +41,12 @@ def loginpage(request):
 def loginprocess(request):
     txt1=request.POST['email']
     request.session['myemail']=txt1
+    subject='Mail from your Project'
+    message='Hello '
+    email_form=settings.EMAIL_HOST_USER
+    recipient_list=['ry@gmail.com',]
+    send_mail(subject,message,email_form,recipient_list)
+    return HttpResponse('Mail sent')
     return redirect(dashboard)
 
 def dashboard(request):
@@ -74,3 +81,15 @@ def contactprocess(request):
     else:
         g="You are fail"                
     return render(request,'ans.html',{'mya':a,'myb':b,'myc':c,'myd':d,'mye':e,'myf':f,'myg':g,'myper':per})
+
+
+
+#  Email sending program with django
+
+#def mailSend(request):
+    subject='Mail from your Project'
+    message='Hello '
+    email_form=settings.EMAIL_HOST_USER
+    recipient_list=['ry@gmail.com',]
+    send_mail(subject,message,email_form,recipient_list)
+    return HttpResponse('Mail sent')
