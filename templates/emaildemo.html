@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email page</title>
+</head>
+<body>
+    <h1>Email sending Page</h1>
+    <form  method="post" action="/mailSendprocess" >
+        {% csrf_token%}
+      To:<input type="text" name="txt8" required /><br><br>
+      Subject:<input type="text" name="txt7" required /><br><br>
+      Body: <input type="text" name="txt6" required /><br><br>
+      <input type="submit">
+    </form>
+</body>
+</html>

@@ -2,6 +2,7 @@ from django.shortcuts import render,redirect
 from django.http import HttpResponse
 from django.core.mail import send_mail
 from django.conf import settings
+from . models import student
 # Create your views here.
 
 def homepage(request):
@@ -30,7 +31,7 @@ def getsession(request):
 # Session Deletion
 def removeSession(request):
     del request.session['username']  
-    return HttpResponse('Session removed')  
+    return HttpResponse('Session removed')                  
 
 def collection(request):
     return render(request,"collection.html")
@@ -86,10 +87,47 @@ def contactprocess(request):
 
 #  Email sending program with django
 
-#def mailSend(request):
-    subject='Mail from your Project'
-    message='Hello '
-    email_form=settings.EMAIL_HOST_USER
-    recipient_list=['ry@gmail.com',]
-    send_mail(subject,message,email_form,recipient_list)
+def mailSendprocess(request):
+
+    Subject=request.POST['txt7']
+    Message=request.POST['txt6']
+    email_from=settings.EMAIL_HOST_USER
+    recipient_list=[request.POST['txt8']]
+    email_from=settings.EMAIL_HOST_USER
+    send_mail(Subject,Message,email_from,recipient_list)
     return HttpResponse('Mail sent')
+
+def emaildemo(request):
+    return render(request,'emaildemo.html')
+
+
+def signup(request):
+    return render(request,'signup.html')
+
+def signupprocess(request):
+    txt1=request.POST['txt1']
+    txt2=request.POST['txt2']
+    txt3=request.POST['txt3']
+    txt4=request.POST['txt4']
+    student.objects.create(name=txt1,mobile=txt2,email=txt3,address=txt4)
+
+    Subject='Sign up'
+    Message='Signup sucessfull'
+    email_from=settings.EMAIL_HOST_USER
+    recipient_list=[request.POST['txt3']]
+    send_mail(Subject,Message,email_from,recipient_list)
+
+    Subject='Alert'
+    Message='Someone signed up'
+    email_from=settings.EMAIL_HOST_USER
+    recipient_list=['r@gmail.com']
+    send_mail(Subject,Message,email_from,recipient_list)
+    return HttpResponse('Thank you for signup')
+
+def display_student(request):
+    studentlist=student.objects.all()
+    return render(request,'display-student.html',{'student':studentlist})
+
+def delete_student(request,id):
+    student.objects.get(id=id).delete()
+    return redirect('/display-student/')

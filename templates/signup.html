@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User signup page</title>
+</head>
+<body>
+    <form  method="post" action="signupprocess">
+        {% csrf_token%}
+        name:<input type="text" name="txt1"><br><br>
+        mobile:<input type="number" name="txt2" maxlength="10"><br><br>
+       email:<input type="email" name="txt3"><br><br>
+       address:<input type="text" name="txt4"><br><br>
+       <input type="submit">
+    </form>
+</body>
+</html>

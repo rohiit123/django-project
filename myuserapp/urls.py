@@ -14,5 +14,16 @@ urlpatterns=[
     path('login',views.loginpage),
     path('loginprocess',views.loginprocess),
     path('dashboard',views.dashboard),
-    path('logout',views.logout)
+    path('logout',views.logout),
+
+
+    path('mailSendprocess',views.mailSendprocess,name='mailSendprocess'),
+    path('emaildemo',views.emaildemo, name='emaildemo'),
+
+    path('signup',views.signup),
+    path('signupprocess',views.signupprocess),
+
+    path('display-student',views.display_student ),
+    path('delete-student/<int:id>/',views.delete_student)
+    
 ]
